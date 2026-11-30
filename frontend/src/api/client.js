@@ -69,7 +69,11 @@ export function pedirAutenticado(ruta, opciones = {}) {
 
 // GET /api/:rubro -> todos los registros de ese rubro
 export function obtenerAlojamientos(rubro) {
-  return pedir(rutaRubro(rubro));
+  const promesa = pedir(rutaRubro(rubro));
+  if (USE_LOCAL_DATA) {
+    return promesa.then(data => data.filter(d => d.activo !== false));
+  }
+  return promesa;
 }
 
 // GET /api/:rubro/:id -> un registro por id
