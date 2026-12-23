@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "prebuild": "node -e \"const fs=require('fs');const rubro=process.env.VITE_RUBRO||'alojamientos';const src='public/favicon-'+rubro+'.svg';const dest='public/favicon.svg';if(fs.existsSync(src)){fs.copyFileSync(src,dest);console.log('Copied',src,'->',dest);}else{console.log('No favicon for',rubro,', keeping default');}\"",
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
